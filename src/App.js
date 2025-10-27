@@ -1,24 +1,30 @@
-import logo from './logo.svg';
+import { Route, Routes } from 'react-router-dom';
 import './App.css';
+import Signup from './components/auth/Signup';
+import Navbar from './components/layout/Navbar';
+import Login from './components/auth/Login';
+import Home from './components/layout/Home';
+import Dashboard from './components/layout/Dashboard';
+import Addjournal from './components/layout/Addjournal';
+import Getjournal from './components/layout/Getjournal';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <Navbar/>
+    
+    {/* <Signup/> */}
+    <Routes>
+      <Route path='login' element={<Login/>}/>
+      <Route path='signup' element={<Signup/>}/>
+      <Route path='home'  element={<Home/>} />
+      <Route path='dashboard'  element={<Dashboard/>} >
+        <Route index element={<Addjournal/>}/>
+        <Route path='addjournal' element={<Addjournal/>}/>
+        <Route path='getjournal' element={<Getjournal/>}/>
+      </Route>
+    </Routes>
+    </>
   );
 }
 
